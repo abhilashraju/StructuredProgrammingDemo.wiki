@@ -47,6 +47,21 @@ Even though the above code looks far better in terms of combining reusable compo
 2. The computation is not readily re-usable for another set of parameters unless we wrap it in another function that takes a different set of parameters. This pollutes the namespaces.
 3. We need to read backwards to understand the flow of control which is counter-intuitive especially when the chain becomes longer.
 
-In modern C++, functions can be easily defined as first-class objects using lambdas. That means we are not limited to using the function interface as connecting operators. Since functions are first-class objects we can pass them as arguments and return values of another function. This opens the door for creating higher-order functions. This enables us to create anonymous complex computational structures from smaller parts, that can be reused multiple times in local scope ( No need to create a new named function in the global namespace). You can evaluate the functions lazily when values are needed by the programme( Avoids unnecessary computation). You can define an external operator for connecting(stitching) functions together. Thus you are no more limited by function signature for defining connectors. Chaining function using external operators gives an intuitive left-to-right flow of control.
+In modern C++, functions can be easily defined as first-class objects using lambdas. That means we are not limited to using the function interface as connecting operators. Since functions are first-class objects we can pass them around as if they are values, for example, as arguments and return values of another function. This opens the door for creating higher-order functions. This enables us to create anonymous complex computational structures from smaller parts, that can be reused multiple times in local scope ( No need to create a new named function in the global namespace). You can evaluate the functions lazily when values are needed by the programme( Avoids unnecessary computation). You can define an external operator for connecting(stitching) functions together. Thus you are no more limited by function signature for defining connectors. Chaining functions using external operators gives an intuitive left-to-right flow of control.
+```
+    auto eval2= just(complex(1,3))
+                    |[](auto v){return complex(5,6)+v;}
+                    |[](auto v){return complex(1,2)*v;}
+                    ;                
+    auto v2= evaluator(eval2);
+    printf("%d+i%d\n",v2.real(),v2.imag());
+    //prints -12+i21
+    auto eval3= just(std::string("hello"))
+                    |[](auto v){return v+"world";}
+                    |[](auto v){return  "{"+v+"}";}
+                    |[](auto v){return  "<B>"+v+"</B>";};
 
-
+    printf("%s", evaluator(eval3).data());
+    //prints <B>{helloworld}</B>
+```
+It is debatable if everyone like the above style of coding. But believe me, it may look an overkill for a trivial example as above.But real software is not this simple. When it  
