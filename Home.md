@@ -67,6 +67,9 @@ In modern C++, functions can be easily defined as first-class objects using lamb
     //prints <B>{helloworld}</B>
 ```
 You can see the complete code [here](https://github.com/abhilashraju/StructuredProgrammingDemo).
-It is debatable if everyone like the above style of coding. Though it may look an overkill for a trivial example as above, real software is not this simple. When you encounter a complex problem, decomposing it into the essential reusable generic components and providing a generic mechanism to connect them will help in long-term maintainability, scalability and performance fronts. 
+
+It is debatable if everyone like the above style of coding. Though it may look an overkill for a trivial example as above, do remember that func1 and func2 are reusable computing objects now. It does not immediately produce values. You should evaluate it to produce values(Lazy evaluation). It can be reused as much as possible. Moreover, I can use it in other expressions to create further complex computational objects. Thus func1 and func2 become building blocks for further complex computational structures. 
+
+When you encounter a complex problem, decomposing it into the essential reusable generic components and providing a generic mechanism to connect them will help in long-term maintainability, scalability and performance fronts. 
 
 Whatever I wrote here is not a new or recent discovery. It has been used for ages, Unix shell scripting is a good example of the above style of coding. Why I wrote this now is because I wanted to introduce you to another topic "Structured Concurrency". There are several articles and blogs written about it already. Think about writing a concurrent programme in the above style without using any kind of synchronisation primitives and spatial/temporal reasoning complexities. Wouldn't it be nice?. I will write about it in my way in another blog. Before that, you can see my [Bongo](https://github.com/abhilashraju/Bongo) library as a reference. This library exposes sender-receiver style APIs for Rest based concurrency Applications. 
