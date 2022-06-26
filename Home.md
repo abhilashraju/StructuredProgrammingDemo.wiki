@@ -64,4 +64,6 @@ In modern C++, functions can be easily defined as first-class objects using lamb
     printf("%s", evaluator(eval3).data());
     //prints <B>{helloworld}</B>
 ```
-It is debatable if everyone like the above style of coding. But believe me, it may look an overkill for a trivial example as above.But real software is not this simple. When it  
+You can see the complete code [here](https://github.com/abhilashraju/StructuredProgrammingDemo)
+It is debatable if everyone like the above style of coding. But believe me, it may look an overkill for a trivial example as above. But real software is not this simple. When you encounter a complex problem, decomposing it into the essential reusable generic components and providing a generic mechanism to connect them together will definitely help in long-term maintainability, scalability and performance fronts. 
+Whatever I mentioned above is nothing new or recent discovery. In fact, it has been used for ages, Unix shell scripting is a good example of the above style of coding. Why I wrote this now is because I wanted to introduce you to another topic "Structured Concurrency". There are several articles and blogs written about it already. Think about writing a concurrent programme in the above style without using any kind of synchronisation primitives and spatial/temporal reasoning complexities. Wouldn't it be nice?. I will write about it in my way in another blog. But you can see my Bongo library as a reference. 
